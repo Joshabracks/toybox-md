@@ -32,7 +32,7 @@ export async function readdir(dirPath: string): Promise<MDData | null> {
       dirData[entry.name] = await readFile(fullPath, "utf-8");
     }
   }
-  return { [dirName]: dirData };
+  return dirData;
 }
 
 // converts inline markdown syntax to html tags
