@@ -5,7 +5,17 @@
   "license": "ISC",
   "author": "Joshua Bracks",
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "test": "npx tsx test/convert.ts --in test/sample_set --out test/output.html --title \"Toybox MD\"",
     "build": "tsc"
