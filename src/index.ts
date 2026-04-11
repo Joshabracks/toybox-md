@@ -11,7 +11,7 @@ import { join } from "node:path";
 
 export interface MDData {
   [key: string]: string | MDData;
-})
+}
 
 export async function readdir(dirPath: string): Promise<MDData | null> {
   const data = await _readdir(dirPath);
@@ -34,7 +34,7 @@ async function _readdir(dirPath: string): Promise<MDData | null> {
   for (const entry of entries) {
     const fullPath = join(dirPath, entry.name);
     if (entry.isDirectory()) {
-      const sub = await readdir(fullPath);
+      const sub = await _readdir(fullPath);
       if (sub) dirData[entry.name] = sub[entry.name];
     } else if (entry.name.endsWith(".md")) {
       dirData[entry.name] = await readFile(fullPath, "utf-8");
