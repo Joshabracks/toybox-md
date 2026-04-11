@@ -11,10 +11,18 @@ import { join } from "node:path";
 
 export interface MDData {
   [key: string]: string | MDData;
+})
+
+export async function readdir(dirPath: string): Promise<MDData | null> {
+  const data = await _readdir(dirPath);
+  if (!data) return data;
+  const dirName: string =
+    dirPath.match(/[/\\]([^/\\]+)$/)?.[1] || ("" as string);
+  return data[dirName] as MDData;
 }
 
 // recursively gets files from given directory filepath
-export async function readdir(dirPath: string): Promise<MDData | null> {
+async function _readdir(dirPath: string): Promise<MDData | null> {
   const hasAccess = await access(dirPath, constants.R_OK | constants.W_OK)
     .then(() => true)
     .catch((err) => (err ? false : true));
@@ -32,7 +40,7 @@ export async function readdir(dirPath: string): Promise<MDData | null> {
       dirData[entry.name] = await readFile(fullPath, "utf-8");
     }
   }
-  return dirData;
+  return { [dirName]: dirData };
 }
 
 // converts inline markdown syntax to html tags
