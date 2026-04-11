@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toybox MD</title>
+  <style>
+:root {
+  --back-fill: #222222;
+  --front-fill-a: #4C6851;
+  --front-fill-b: #DDC6A7;
+  --front-fill-c: #AB4541;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--back-fill);
+  background: var(--back-fill);
+}
+
+/* === Toolbar === */
+.tb-toolbar {
+  display: flex;
+  align-items: center;
+  background: var(--front-fill-a);
+  color: var(--front-fill-b);
+  padding: 0 1.5rem;
+  height: 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tb-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin-right: 2rem;
+  white-space: nowrap;
+  color: var(--front-fill-b);
+}
+
+.tb-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tb-nav-item,
+.tb-dropdown-toggle {
+  background: none;
+  border: none;
+  color: var(--front-fill-b);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: inherit;
+  text-transform: capitalize;
+}
+
+.tb-nav-item:hover,
+.tb-dropdown-toggle:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.tb-nav-item.tb-active,
+.tb-dropdown-toggle.tb-active {
+  background: var(--front-fill-b);
+  color: var(--front-fill-a);
+  font-weight: 600;
+}
+
+.tb-dropdown {
+  position: relative;
+}
+
+.tb-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--front-fill-b);
+  border: 1px solid var(--front-fill-a);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 10rem;
+  padding: 0.25rem 0;
+  z-index: 200;
+}
+
+.tb-dropdown-menu.tb-open {
+  display: block;
+}
+
+.tb-menu-item {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--back-fill);
+  cursor: pointer;
+  font-family: inherit;
+  text-transform: capitalize;
+}
+
+.tb-menu-item:hover,
+.tb-menu-item.tb-active {
+  background: var(--front-fill-a);
+  color: var(--front-fill-b);
+}
+
+.tb-submenu {
+  position: relative;
+}
+
+.tb-submenu-toggle {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  color: var(--back-fill);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.tb-submenu-toggle::after {
+  content: "\25B6";
+  float: right;
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+.tb-submenu-toggle:hover {
+  background: var(--front-fill-a);
+  color: var(--front-fill-b);
+}
+
+.tb-submenu-menu {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: 0;
+  background: var(--front-fill-b);
+  border: 1px solid var(--front-fill-a);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 10rem;
+  padding: 0.25rem 0;
+  z-index: 210;
+}
+
+.tb-submenu-menu.tb-open {
+  display: block;
+}
+
+/* === Content === */
+.tb-content {
+  max-width: 48rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.tb-document {
+  background: var(--front-fill-b);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+/* === Typography === */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--back-fill);
+}
+
+h1 { font-size: 2em; border-bottom: 1px solid var(--front-fill-a); padding-bottom: 0.3em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--front-fill-a); padding-bottom: 0.3em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+
+p { margin-bottom: 1em; color: var(--back-fill); }
+
+a { color: var(--front-fill-c); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.875em;
+  background: var(--front-fill-a);
+  color: var(--front-fill-b);
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+}
+
+pre {
+  background: var(--front-fill-a);
+  border: none;
+  border-radius: 8px;
+  padding: 1em;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875em;
+  color: var(--front-fill-b);
+}
+
+blockquote {
+  border-left: 4px solid var(--front-fill-c);
+  background: var(--front-fill-a);
+  color: var(--front-fill-b);
+  padding: 0.5em 1em;
+  margin-bottom: 1em;
+  border-radius: 0 8px 8px 0;
+}
+
+ul, ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+  color: var(--back-fill);
+}
+
+li { margin-bottom: 0.25em; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--front-fill-a);
+  margin: 1.5em 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1em;
+}
+  </style>
+</head>
+<body>
+<nav class="tb-toolbar">
+  <span class="tb-title">Toybox MD</span>
+  <div class="tb-nav">
+    <button class="tb-nav-item" data-page="home.md">home</button>
+    <div class="tb-dropdown">
+      <button class="tb-dropdown-toggle">about</button>
+      <div class="tb-dropdown-menu">
+        <button class="tb-menu-item" data-page="about/author.md">author</button>
+        <button class="tb-menu-item" data-page="about/toybox.md">toybox</button>
+      </div>
+    </div>
+    <div class="tb-dropdown">
+      <button class="tb-dropdown-toggle">docs</button>
+      <div class="tb-dropdown-menu">
+        <button class="tb-menu-item" data-page="docs/documentation.md">documentation</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="tb-content">
+  <div class="tb-page tb-page-active" data-page="home.md">
+    <article class="tb-document">
+<h1>Welcome to Toybox MD</h1>
+<p>This is a <strong>sample markdown</strong> file to test the parser. It includes <em>various</em> elements.</p>
+<p>Here's a link: <a href="https://github.com/example/toybox-md">Toybox repo</a> and some <code>inline code</code>.</p>
+<hr>
+<p>That's it for the sample!</p>
+</article>
+  </div>
+  <div class="tb-page" data-page="about/author.md" style="display:none">
+    <article class="tb-document">
+<h1>About the Author</h1>
+<h2>Joshua Bracks</h2>
+<p>Software Developer, Artist, and Game Dev Hobbyist based in Santa Barbara, CA.</p>
+<h3>Projects</h3>
+<ul><li><strong>Toybox MD</strong> - A markdown parser that converts markdown into structured data</li><li><strong>State-Street</strong> - A lightweight single page application framework (TypeScript)</li><li><strong>Lycan-DB</strong> - A JSON database for Node.js or Python</li><li><strong>Recurring</strong> - A game jam project (C#)</li></ul>
+<h3>Achievements</h3>
+<ul><li>Awarded "Most Innovative" at the MIT Hacking Health competition at the Cedars Sinai Accelerator for <strong>Build-A-Bot</strong>, a companion app designed to help children on the autism spectrum develop relationship skills and emotional intelligence</li><li>Arctic Code Vault Contributor on GitHub</li></ul>
+<h3>Links</h3>
+<ul><li><a href="https://joshuabracks.com">Website</a></li><li><a href="https://github.com/Joshabracks">GitHub</a></li><li><a href="https://www.linkedin.com/in/jbracks/">LinkedIn</a></li></ul>
+</article>
+  </div>
+  <div class="tb-page" data-page="about/toybox.md" style="display:none">
+    <article class="tb-document">
+<h1>Toybox MD</h1>
+<p>Toybox MD is a markdown parser that converts markdown into structured data.</p>
+<h2>Features</h2>
+<ul><li>Parses markdown into structured data</li><li>Converts inline syntax to HTML tags</li><li>Supports nested heading groups</li></ul>
+<h2>Links</h2>
+<ul><li><a href="https://github.com/example/toybox-md">Toybox repo</a></li></ul>
+<blockquote><p>This project is still in early development.<br>Contributions are welcome!</p></blockquote>
+</article>
+  </div>
+  <div class="tb-page" data-page="docs/documentation.md" style="display:none">
+    <article class="tb-document">
+<h1>Documentation</h1>
+<h2>Getting Started</h2>
+<p>Follow these steps to get up and running:</p>
+<ol><li>Clone the repository</li><li>Run <code>npm install</code></li><li>Build with <code>npm run build</code></li></ol>
+<h2>Code Example</h2>
+<pre><code class="language-ts">import { parseGroups } from "toybox-md";
+
+const result = await parseGroups(markdown);
+console.log(result);</code></pre>
+<h2>Advanced Usage</h2>
+<p>Here's an image example:</p>
+<img src="./diagram.png" alt="A sample diagram" />
+<p>You can use <strong>bold</strong> or <em>italic</em><br>You can also nest <strong>bold and <em>italic</em> together</strong> in a paragraph.</p>
+<h3>Blockquotes</h3>
+<blockquote><p>Markdown is intended to be as easy-to-read<br>and easy-to-write as is feasible.</p></blockquote>
+<h3>Lists</h3>
+<p>Unordered:</p>
+<ul><li>Alpha</li><li>Beta</li><li>Gamma</li></ul>
+<p>Ordered:</p>
+<ol><li>First item</li><li>Second item</li><li>Third item</li></ol>
+</article>
+  </div>
+</main>
+<script>
+(function() {
+  document.querySelectorAll('.tb-dropdown-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var menu = btn.parentElement.querySelector('.tb-dropdown-menu');
+      var isOpen = menu.classList.contains('tb-open');
+      document.querySelectorAll('.tb-dropdown-menu.tb-open, .tb-submenu-menu.tb-open').forEach(function(m) {
+        m.classList.remove('tb-open');
+      });
+      if (!isOpen) menu.classList.add('tb-open');
+    });
+  });
+
+  document.querySelectorAll('.tb-submenu-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var menu = btn.parentElement.querySelector('.tb-submenu-menu');
+      menu.classList.toggle('tb-open');
+    });
+  });
+
+  function navigateTo(pagePath) {
+    document.querySelectorAll('.tb-page').forEach(function(page) {
+      page.style.display = 'none';
+      page.classList.remove('tb-page-active');
+    });
+    var target = document.querySelector('.tb-page[data-page="' + pagePath + '"]');
+    if (target) {
+      target.style.display = '';
+      target.classList.add('tb-page-active');
+    }
+    document.querySelectorAll('.tb-dropdown-menu.tb-open, .tb-submenu-menu.tb-open').forEach(function(m) {
+      m.classList.remove('tb-open');
+    });
+    document.querySelectorAll('.tb-nav-item, .tb-menu-item, .tb-dropdown-toggle').forEach(function(item) {
+      item.classList.remove('tb-active');
+    });
+    var navItem = document.querySelector('.tb-nav-item[data-page="' + pagePath + '"]');
+    if (navItem) {
+      navItem.classList.add('tb-active');
+    } else {
+      var menuItem = document.querySelector('.tb-menu-item[data-page="' + pagePath + '"]');
+      if (menuItem) {
+        var dropdown = menuItem.closest('.tb-dropdown');
+        if (dropdown) {
+          var toggle = dropdown.querySelector('.tb-dropdown-toggle');
+          if (toggle) toggle.classList.add('tb-active');
+        }
+      }
+    }
+  }
+
+  document.querySelectorAll('.tb-nav-item, .tb-menu-item').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      navigateTo(btn.getAttribute('data-page'));
+    });
+  });
+
+  document.addEventListener('click', function() {
+    document.querySelectorAll('.tb-dropdown-menu.tb-open, .tb-submenu-menu.tb-open').forEach(function(m) {
+      m.classList.remove('tb-open');
+    });
+  });
+
+  var firstPage = document.querySelector('.tb-page-active');
+  if (firstPage) navigateTo(firstPage.getAttribute('data-page'));
+})();
+</script>
+</body>
+</html>
