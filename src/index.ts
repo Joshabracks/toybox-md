@@ -1,5 +1,6 @@
 // MD Toybox Database utility
 export { mdDataToHtml, renderSite } from "./render.js";
+export type { ColorScheme, SiteMetadata } from "./render.js";
 import {
   access,
   readdir as fsReaddir,

@@ -129,9 +129,17 @@ interface NavNode {
   children?: NavNode[];
 }
 
+export interface ColorScheme {
+  backFill?: string;
+  frontFillA?: string;
+  frontFillB?: string;
+  frontFillC?: string;
+}
+
 export interface SiteMetadata {
   title?: string;
   cssPath?: string;
+  colorScheme?: ColorScheme;
 }
 
 function collectPages(data: MDData, prefix: string = ""): PageEntry[] {
@@ -240,12 +248,17 @@ function renderContentArea(pages: PageEntry[]): string {
   return html;
 }
 
-function generateSiteCSS(): string {
+function generateSiteCSS(colors?: ColorScheme): string {
+  const backFill = colors?.backFill ?? "#222222";
+  const frontFillA = colors?.frontFillA ?? "#4C6851";
+  const frontFillB = colors?.frontFillB ?? "#DDC6A7";
+  const frontFillC = colors?.frontFillC ?? "#AB4541";
+
   return `:root {
-  --back-fill: #222222;
-  --front-fill-a: #4C6851;
-  --front-fill-b: #DDC6A7;
-  --front-fill-c: #AB4541;
+  --back-fill: ${backFill};
+  --front-fill-a: ${frontFillA};
+  --front-fill-b: ${frontFillB};
+  --front-fill-c: ${frontFillC};
 }
 
 *, *::before, *::after {
@@ -573,7 +586,7 @@ export function renderSite(data: MDData, metadata?: SiteMetadata): string {
   const navTree = buildNavTree(data);
   const toolbarHtml = renderToolbar(navTree, title);
   const contentHtml = renderContentArea(pages);
-  const css = generateSiteCSS();
+  const css = generateSiteCSS(metadata?.colorScheme);
   const js = generateSiteJS();
 
   let head = `  <meta charset="UTF-8">\n`;
