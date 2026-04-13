@@ -1,5 +1,6 @@
-import type { MDData } from "./index.js";
-export declare function mdDataToHtml(data: MDData): string;
+export interface MDData {
+    [key: string]: string | MDData;
+}
 export interface ColorScheme {
     backFill?: string;
     frontFillA?: string;
@@ -11,5 +12,4 @@ export interface SiteMetadata {
     cssPath?: string;
     colorScheme?: ColorScheme;
 }
-export declare function renderSite(data: MDData, metadata?: SiteMetadata): string;
-//# sourceMappingURL=render.d.ts.map
+//# sourceMappingURL=types.d.ts.map

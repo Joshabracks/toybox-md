@@ -1,0 +1,65 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'browser-*'
+      - 'node-*'
+
+jobs:
+  ci:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  release-browser:
+    if: startsWith(github.ref, 'refs/tags/browser-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build:browser
+      - run: npm test
+      - name: Package browser build
+        run: tar -czf toybox-md-browser.tgz -C dist/browser .
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: toybox-md-browser.tgz
+          name: "Browser ${{ github.ref_name }}"
+          prerelease: false
+
+  release-node:
+    if: startsWith(github.ref, 'refs/tags/node-')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build:node
+      - run: npm test
+      - name: Package node build
+        run: tar -czf toybox-md-node.tgz -C dist/node .
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: toybox-md-node.tgz
+          name: "Node ${{ github.ref_name }}"
+          prerelease: false
