@@ -1,4 +1,4 @@
-import type { MDData } from "./index.js";
+import type { MDData, ColorScheme, SiteMetadata } from "./types.js";
 
 function escapeHtml(text: string): string {
   return text
@@ -129,18 +129,7 @@ interface NavNode {
   children?: NavNode[];
 }
 
-export interface ColorScheme {
-  backFill?: string;
-  frontFillA?: string;
-  frontFillB?: string;
-  frontFillC?: string;
-}
-
-export interface SiteMetadata {
-  title?: string;
-  cssPath?: string;
-  colorScheme?: ColorScheme;
-}
+export type { ColorScheme, SiteMetadata } from "./types.js";
 
 function collectPages(data: MDData, prefix: string = ""): PageEntry[] {
   const pages: PageEntry[] = [];

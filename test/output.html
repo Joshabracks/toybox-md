@@ -265,33 +265,12 @@ img {
 <nav class="tb-toolbar">
   <span class="tb-title">Toybox MD</span>
   <div class="tb-nav">
-    <button class="tb-nav-item" data-page="home.md">home</button>
-    <div class="tb-dropdown">
-      <button class="tb-dropdown-toggle">about</button>
-      <div class="tb-dropdown-menu">
-        <button class="tb-menu-item" data-page="about/author.md">author</button>
-        <button class="tb-menu-item" data-page="about/toybox.md">toybox</button>
-      </div>
-    </div>
-    <div class="tb-dropdown">
-      <button class="tb-dropdown-toggle">docs</button>
-      <div class="tb-dropdown-menu">
-        <button class="tb-menu-item" data-page="docs/documentation.md">documentation</button>
-      </div>
-    </div>
+    <button class="tb-nav-item" data-page="author.md">author</button>
+    <button class="tb-nav-item" data-page="toybox.md">toybox</button>
   </div>
 </nav>
 <main class="tb-content">
-  <div class="tb-page tb-page-active" data-page="home.md">
-    <article class="tb-document">
-<h1>Welcome to Toybox MD</h1>
-<p>This is a <strong>sample markdown</strong> file to test the parser. It includes <em>various</em> elements.</p>
-<p>Here's a link: <a href="https://github.com/example/toybox-md">Toybox repo</a> and some <code>inline code</code>.</p>
-<hr>
-<p>That's it for the sample!</p>
-</article>
-  </div>
-  <div class="tb-page" data-page="about/author.md" style="display:none">
+  <div class="tb-page tb-page-active" data-page="author.md">
     <article class="tb-document">
 <h1>About the Author</h1>
 <h2>Joshua Bracks</h2>
@@ -304,7 +283,7 @@ img {
 <ul><li><a href="https://joshuabracks.com">Website</a></li><li><a href="https://github.com/Joshabracks">GitHub</a></li><li><a href="https://www.linkedin.com/in/jbracks/">LinkedIn</a></li></ul>
 </article>
   </div>
-  <div class="tb-page" data-page="about/toybox.md" style="display:none">
+  <div class="tb-page" data-page="toybox.md" style="display:none">
     <article class="tb-document">
 <h1>Toybox MD</h1>
 <p>Toybox MD is a markdown parser that converts markdown into structured data.</p>
@@ -313,30 +292,6 @@ img {
 <h2>Links</h2>
 <ul><li><a href="https://github.com/example/toybox-md">Toybox repo</a></li></ul>
 <blockquote><p>This project is still in early development.<br>Contributions are welcome!</p></blockquote>
-</article>
-  </div>
-  <div class="tb-page" data-page="docs/documentation.md" style="display:none">
-    <article class="tb-document">
-<h1>Documentation</h1>
-<h2>Getting Started</h2>
-<p>Follow these steps to get up and running:</p>
-<ol><li>Clone the repository</li><li>Run <code>npm install</code></li><li>Build with <code>npm run build</code></li></ol>
-<h2>Code Example</h2>
-<pre><code class="language-ts">import { parseGroups } from "toybox-md";
-
-const result = await parseGroups(markdown);
-console.log(result);</code></pre>
-<h2>Advanced Usage</h2>
-<p>Here's an image example:</p>
-<img src="./diagram.png" alt="A sample diagram" />
-<p>You can use <strong>bold</strong> or <em>italic</em><br>You can also nest <strong>bold and <em>italic</em> together</strong> in a paragraph.</p>
-<h3>Blockquotes</h3>
-<blockquote><p>Markdown is intended to be as easy-to-read<br>and easy-to-write as is feasible.</p></blockquote>
-<h3>Lists</h3>
-<p>Unordered:</p>
-<ul><li>Alpha</li><li>Beta</li><li>Gamma</li></ul>
-<p>Ordered:</p>
-<ol><li>First item</li><li>Second item</li><li>Third item</li></ol>
 </article>
   </div>
 </main>
