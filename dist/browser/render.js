@@ -76,6 +76,9 @@ export function mdDataToHtml(data) {
                 case "hr":
                     parts.push(`<hr>`);
                     break;
+                case "comment":
+                    parts.push(value);
+                    break;
                 case "img": {
                     const src = decodeURIComponent(params.get("src") || "");
                     const alt = decodeURIComponent(params.get("alt") || "");

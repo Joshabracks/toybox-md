@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { readdir, parseMDFiles } from "../src/index.js";
+import { readdir, parseMD } from "../src/index.js";
 import { renderSite } from "../src/render.js";
 import type { MDData } from "../src/index.js";
 
@@ -31,14 +31,13 @@ async function main() {
   if (!rawData) {
     console.error("Failed to read directory.");
     process.exit(1);
-    return;
   }
 
   // readdir returns { "dirName": { ...contents } } — unwrap the outer key
-  const dirName = Object.keys(rawData)[0];
-  const innerData = rawData[dirName] as MDData;
+  // const dirName = Object.keys(rawData)[0];
+  // const innerData = rawData[dirName] as MDData;
 
-  const parsedData = await parseMDFiles(innerData);
+  const parsedData = await parseMD(rawData);
   const html = renderSite(parsedData, { title });
 
   await writeFile(outPath, html, "utf-8");

@@ -14,3 +14,9 @@ Toybox MD is a markdown parser that converts markdown into structured data.
 
 > This project is still in early development.
 > Contributions are welcome!
+
+<!-- This is a regular comment -->
+
+<!-- Button label="Click me" / -->
+
+Text after the comments.

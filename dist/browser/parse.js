@@ -89,9 +89,31 @@ export function parseContent(text) {
             data[nextKey("ol")] = items.map((item) => parseInline(item)).join("\n");
             continue;
         }
+        // HTML comment (single-line or multi-line)
+        if (line.trim().startsWith("<!--")) {
+            if (line.trim().endsWith("-->")) {
+                data[nextKey("comment")] = line.trim();
+                i++;
+                continue;
+            }
+            else {
+                const commentLines = [line];
+                i++;
+                while (i < lines.length && !lines[i].includes("-->")) {
+                    commentLines.push(lines[i]);
+                    i++;
+                }
+                if (i < lines.length) {
+                    commentLines.push(lines[i]);
+                    i++;
+                }
+                data[nextKey("comment")] = commentLines.join("\n");
+                continue;
+            }
+        }
         // paragraph (collect consecutive non-blank, non-special lines)
         const pLines = [];
-        while (i < lines.length && lines[i].trim() !== "" && !lines[i].startsWith("```") && !/^(---+|\*\*\*+|___+)$/.test(lines[i].trim()) && !/^[-*] /.test(lines[i]) && !/^\d+\. /.test(lines[i]) && !lines[i].startsWith("> ") && !/^!\[/.test(lines[i].trim())) {
+        while (i < lines.length && lines[i].trim() !== "" && !lines[i].startsWith("```") && !/^(---+|\*\*\*+|___+)$/.test(lines[i].trim()) && !/^[-*] /.test(lines[i]) && !/^\d+\. /.test(lines[i]) && !lines[i].startsWith("> ") && !/^!\[/.test(lines[i].trim()) && !lines[i].trim().startsWith("<!--")) {
             pLines.push(lines[i]);
             i++;
         }
@@ -102,7 +124,7 @@ export function parseContent(text) {
     return data;
 }
 // walks raw MDData from readdir, parses each .md string, wraps in md-document
-export async function parseMDFiles(rawData) {
+export async function parseMD(rawData) {
     const result = {};
     for (const [key, value] of Object.entries(rawData)) {
         if (typeof value === "string") {
@@ -111,7 +133,7 @@ export async function parseMDFiles(rawData) {
                 result[key] = { "md-document_0": parsed };
         }
         else {
-            result[key] = await parseMDFiles(value);
+            result[key] = await parseMD(value);
         }
     }
     return result;
