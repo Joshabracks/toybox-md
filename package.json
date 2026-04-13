@@ -1,6 +1,6 @@
 {
   "name": "toybox-md",
-  "version": "0.1.0",
+  "version": "0.1.7",
   "description": "set of tools to convert markdown to web html",
   "license": "ISC",
   "author": "Joshua Bracks",
